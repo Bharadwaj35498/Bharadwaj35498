@@ -23,9 +23,9 @@ jobs:
       - run: python3 refresh.py
       - name: Save changed statistics
         run: |
-          git diff --quiet -- README.md assets/stats.svg assets/snake.svg && exit 0
+          git diff --quiet -- README.md assets/*.svg && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md assets/stats.svg assets/snake.svg
+          git add README.md assets/*.svg
           git commit -m "Refresh public project activity"
           git push

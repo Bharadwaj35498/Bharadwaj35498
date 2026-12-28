@@ -1,6 +1,6 @@
 """Refresh only the marked README section, using unauthenticated public data."""
 from pathlib import Path
-from collections import Counter
+import xml.etree.ElementTree as ET
 from urllib.request import urlopen
 import json, re
 
@@ -26,13 +26,9 @@ def render(rows):
                 and re.fullmatch(r'[A-Za-z0-9_.-]+', r['name'])]
     if not projects:
         raise ValueError('No public projects returned')
-    counts = Counter(r['language'] for r in projects if r['language'])
     recent = sorted((r for r in projects if r['pushed_at'] and not r['archived']),
                     key=lambda r:r['pushed_at'], reverse=True)[:3]
-    lines = [f"**{len(projects)} original repositories** · {len(counts)} primary languages", '',
-             'Most common primary languages by repository count', '',
-             ' · '.join(f"`{lang}` × {n}" for lang,n in counts.most_common(4)), '',
-             '**Latest pushes**', '']
+    lines = ['**Latest pushes**', '']
     for r in recent:
         name = r['name']
         lines.append(f"- {r['pushed_at'][:10]} · [{name}](https://github.com/{user}/{name})")
@@ -50,6 +46,14 @@ def update(rows):
 if __name__ == '__main__':
     from dashboard import dashboard
     rows = fetch()
+    with urlopen(f'https://github.com/{user}', timeout=30) as profile:
+        badges=list(dict.fromkeys(re.findall(r'alt="Achievement: ([^"]+)"',profile.read().decode('utf8'))))
     with urlopen(f'https://github.com/users/{user}/contributions', timeout=30) as response:
-        dashboard(response.read().decode('utf8'), rows)
+        dashboard(response.read().decode('utf8'), rows,badges)
     update(rows)
+    for name in set(re.findall(r'assets/[a-z-]+[.](?:svg|gif)',(root/'README.md').read_text(encoding='utf8'))):
+        asset = root/name
+        if asset.suffix == '.svg':
+            ET.parse(asset)
+        elif not asset.read_bytes().startswith(b'GIF'):
+            raise ValueError(f'Invalid GIF: {name}')
