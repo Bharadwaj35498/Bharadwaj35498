@@ -3,12 +3,39 @@ from math import dist
 import re
 from pathlib import Path
 assets=Path(__file__).resolve().parent/'assets'
+def fireworks(content,h,light=False):
+    """Frame the graphic without masking its text or calendar."""
+    bg,teal,violet,gold=('#f1f5fb','#008471','#7848c5','#c26b14') if light else ('#090e1d','#67ffe0','#bd94ff','#ffe097')
+    W,H=1152,h+72
+    frame=f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
+<style>
+@keyframes bloom{{0%,100%{{opacity:0;transform:scale(.1)}}5%{{opacity:1}}22%{{opacity:0;transform:scale(1.08)}}23%,99%{{opacity:0}}}}
+@keyframes trail{{to{{stroke-dashoffset:-{2*(W+H-144)}}}}}
+@media (prefers-reduced-motion:no-preference){{
+.burst{{animation:bloom 7s ease-out infinite}}
+.trail{{animation:trail 18s linear infinite}}
+}}
+</style>
+<rect width="{W}" height="{H}" rx="30" fill="{bg}"/>
+<rect x="18" y="18" width="{W-36}" height="{H-36}" rx="18" stroke="{violet}" opacity=".32" fill="none"/>
+<rect class="trail" x="18" y="18" width="{W-36}" height="{H-36}" rx="18" stroke="{teal}" stroke-width="2" stroke-linecap="round" stroke-dasharray="66 620" fill="none"/>
+<g transform="translate(36 36)">{content}</g>'''
+    for i,(x,y) in enumerate([(36,36),(W-36,H-36),(W//2,17),(36,H-36),(W-36,36),(W//2,H-17)]):
+        color=(teal,gold,violet)[i%3]
+        frame+=f'<g transform="translate({x} {y})"><g class="burst" style="animation-delay:-{i*1.16+.58:.2f}s" opacity=".7">'
+        for j in range(16):
+            r=26+(j*7)%15
+            frame+=f'<g transform="rotate({j*22.5})"><path d="M0 {r-11}v8" stroke="{color}" stroke-width="{1.4+j%2}" stroke-linecap="round"/><circle cy="{r+3}" r="1.5" fill="{gold if j%3==0 else color}"/></g>'
+        frame+='</g></g>'
+    return frame+'</svg>'
+
+
 def svg(name,h,body):
     content=f'<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="{h}" viewBox="0 0 1080 {h}" font-family="Arial,sans-serif" fill="#eff6ff">{body}</svg>'
-    (assets/name).write_text(content,encoding='utf8')
+    (assets/name).write_text(fireworks(content,h) if name=='snake.svg' else content,encoding='utf8')
     for a,b in {'#f6eaff':'#b999ff','#0c1427':'#f1f5fb','#eff6ff':'#12203c','#c4d2e8':'#354863','#74f6d6':'#007762','#bd9fff':'#6547ba','#adbed9':'#415472','#202d46':'#dbe4f1','#425574':'#b3c2d5','#226063':'#95dfd2','#269b8d':'#48bfa9','#49d7b0':'#179883'}.items():
         content=content.replace(a,b)
-    (assets/name.replace('.svg','-light.svg')).write_text(content,encoding='utf8')
+    (assets/name.replace('.svg','-light.svg')).write_text(fireworks(content,h,True) if name=='snake.svg' else content,encoding='utf8')
 
 def dashboard(source,rows,badges):
 
