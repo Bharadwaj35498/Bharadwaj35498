@@ -6,7 +6,7 @@ assets=Path(__file__).resolve().parent/'assets'
 def svg(name,h,body):
     content=f'<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="{h}" viewBox="0 0 1080 {h}" font-family="Arial,sans-serif" fill="#eff6ff">{body}</svg>'
     (assets/name).write_text(content,encoding='utf8')
-    for a,b in {'#0c1427':'#f1f5fb','#eff6ff':'#12203c','#c4d2e8':'#354863','#74f6d6':'#007762','#bd9fff':'#6547ba','#adbed9':'#415472','#202d46':'#dbe4f1','#425574':'#b3c2d5','#226063':'#95dfd2','#269b8d':'#48bfa9','#49d7b0':'#179883'}.items():
+    for a,b in {'#f6eaff':'#b999ff','#0c1427':'#f1f5fb','#eff6ff':'#12203c','#c4d2e8':'#354863','#74f6d6':'#007762','#bd9fff':'#6547ba','#adbed9':'#415472','#202d46':'#dbe4f1','#425574':'#b3c2d5','#226063':'#95dfd2','#269b8d':'#48bfa9','#49d7b0':'#179883'}.items():
         content=content.replace(a,b)
     (assets/name.replace('.svg','-light.svg')).write_text(content,encoding='utf8')
 
@@ -39,7 +39,7 @@ def dashboard(source,rows,badges):
             s+=f'<g text-anchor="middle"><text x="{cx}" y="125" font-weight="bold" fill="{color}" font-size="52">{value}</text><text x="{cx}" y="161" fill="#c4d2e8" font-size="20">{label}</text></g>'
         s+='</g>'
     svg('stats.svg',198,s)
-    s='<rect width="1080" height="222" fill="#0c1427" rx="18"/><text x="30" y="42" font-weight="bold" font-size="20" letter-spacing="2">DAILY CONTRIBUTIONS</text>'
+    s='<rect width="1080" height="222" fill="#0c1427" rx="18"/><text x="30" y="42" font-weight="bold" font-size="20" letter-spacing="2">CONTRIBUTION SNAKE</text>'
     s+=f'<text x="1050" y="42" text-anchor="end" font-size="19" fill="#adbed9">{keys[0]}  —  {keys[-1]}</text>'
     path=[(-10,126)]
     times={}
@@ -60,13 +60,15 @@ def dashboard(source,rows,badges):
             t=times[a,b]/length
             s+=f'<animate attributeName="fill" begin="-8s" dur="16s" repeatCount="indefinite" calcMode="discrete" values="{color};#202d46;{color}" keyTimes="0;{t:.6f};1"/>'
         s+='</rect>'
-    curve='M'+' L'.join(f'{x-540} {y-126}' for x,y in path)
-    s+=f'<g transform="translate(540 126)"><g><animateMotion path="{curve}" dur="16s" begin="-8s" repeatCount="indefinite"/>'
-    s+='<path d="M-70 1h43m-28 6h25m-13-13h12" stroke="#34c9b8" stroke-width="3"/><path fill="#10172c" stroke="#b9ccda" d="M-35-18h11v14l17-11h7l9 9 24 6 6 9h-73Z"/><path d="M-25 4H6L24 0" stroke="#4df8da" stroke-width="3"/><path d="M-20 9h44" stroke="#10172c" stroke-width="4"/>'
-    for x in (-21,22):
-        s+=f'<circle cx="{x}" cy="7" r="9" fill="#080d16" stroke="#afbbd5" stroke-width="2"/><circle cx="{x}" cy="7" r="3" fill="#8193b2"/>'
-    s+='<text x="-11" y="2" font-size="15" font-weight="bold" fill="#edff32">44</text></g></g>'
-    svg('track.svg',222,s)
+    for i in reversed(range(13)):
+        px=555-14*i
+        py=129
+        curve='M'+' L'.join(f'{x-px} {y-py}' for x,y in path)
+        s+=f'<g transform="translate({px} {py})"><g><animateMotion path="{curve}" dur="16s" begin="{-8+i*14*16/length:.5f}s" repeatCount="indefinite" rotate="auto"/><rect x="-9" y="-9" width="18" height="18" rx="6" fill="{lilac if i else "#f6eaff"}" opacity="{1-i*.057}"/>'
+        if not i:
+            s+='<path d="M4 -6v4M4 2v4" stroke="#090e1d" stroke-width="3"/>'
+        s+='</g></g>'
+    svg('snake.svg',222,s)
 
 from collections import Counter
 from html import escape

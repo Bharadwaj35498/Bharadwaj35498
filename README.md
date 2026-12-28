@@ -25,8 +25,8 @@ I build tools that help people check where an answer came from. In BondTrail, th
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/track-light.svg">
-  <img src="assets/track.svg" width="100%" alt="Pixel car #44 follows active days on my GitHub contribution calendar">
+  <source media="(prefers-color-scheme: light)" srcset="assets/snake-light.svg">
+  <img src="assets/snake.svg" width="100%" alt="Animated snake eating my GitHub contributions">
 </picture>
 
 <sub>Streaks use the calendar window above. Repository and star counts exclude forks and this profile.</sub>
