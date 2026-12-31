@@ -1,40 +1,22 @@
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/orbit-light.svg">
-  <img src="assets/orbit.svg" width="100%" alt="Bharadwaj Sagi • AI systems and applied machine learning">
-</picture>
+<img src="assets/orbit.svg" width="100%" alt="Bharadwaj Sagi • AI systems and applied machine learning">
 
 [Portfolio](https://sagi-bharadwaj-portfolio-640445088799.asia-south1.run.app) · [All repositories](https://github.com/Bharadwaj35498?tab=repositories) · [Foresight live demo](https://foresight-fullstack-blond.vercel.app/)
 
 I build tools that help people check where an answer came from. In BondTrail, that means tracing a contract award to the original record. In ContextForge, it means finding the earlier message that changes how a model answers a question.
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/tools-light.svg">
-  <img src="assets/tools.svg" width="100%" alt="Python, TypeScript, React, Next.js, FastAPI, Docker and SQL">
-</picture>
+<img src="assets/tools.svg" width="100%" alt="Python, TypeScript, React, Next.js, FastAPI, Docker and SQL">
 
 ## GitHub activity
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/stats-light.svg">
-  <img src="assets/stats.svg" width="100%" alt="GitHub contributions, original repositories, stars and streaks">
-</picture>
+<img src="assets/stats.svg" width="100%" alt="GitHub contributions, original repositories, stars and streaks">
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg">
-  <img src="assets/activity.svg" width="100%" alt="Contribution gauge and weekly activity over the public calendar window">
-</picture>
+<img src="assets/activity.svg" width="100%" alt="Contribution gauge and weekly activity over the public calendar window">
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/snake-light.svg">
-  <img src="assets/snake.svg" width="100%" alt="Animated snake eating my GitHub contributions">
-</picture>
+<img src="assets/snake.svg" width="100%" alt="Animated snake eating my GitHub contributions">
 
 <sub>Streaks use the calendar window above. Repository and star counts exclude forks and this profile.</sub>
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/languages-light.svg">
-  <img src="assets/languages.svg" width="100%" alt="Primary languages by repository and GitHub achievements">
-</picture>
+<img src="assets/languages.svg" width="100%" alt="Primary languages by repository and GitHub achievements">
 
 [View achievements](https://github.com/Bharadwaj35498?tab=achievements)
 

@@ -3,9 +3,9 @@ from math import dist
 import re
 from pathlib import Path
 assets=Path(__file__).resolve().parent/'assets'
-def fireworks(content,h,light=False):
+def fireworks(content,h):
     """Frame the graphic without masking its text or calendar."""
-    bg,teal,violet,gold=('#f1f5fb','#008471','#7848c5','#c26b14') if light else ('#0b0b0d','#67ffe0','#bd94ff','#ffe097')
+    bg,teal,violet,gold=('#0b0b0d','#67ffe0','#bd94ff','#ffe097')
     W,H=1152,h+72
     frame=f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
 <style>
@@ -33,9 +33,6 @@ def fireworks(content,h,light=False):
 def svg(name,h,body):
     content=f'<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="{h}" viewBox="0 0 1080 {h}" font-family="Arial,sans-serif" fill="#eff6ff">{body}</svg>'
     (assets/name).write_text(fireworks(content,h) if name=='snake.svg' else content,encoding='utf8')
-    for a,b in {'#f6eaff':'#b999ff','#0b0b0d':'#f1f5fb','#eff6ff':'#12203c','#c4d2e8':'#354863','#74f6d6':'#007762','#bd9fff':'#6547ba','#adbed9':'#415472','#25252b':'#dbe4f1','#565660':'#b3c2d5','#226063':'#95dfd2','#269b8d':'#48bfa9','#49d7b0':'#179883'}.items():
-        content=content.replace(a,b)
-    (assets/name.replace('.svg','-light.svg')).write_text(fireworks(content,h,True) if name=='snake.svg' else content,encoding='utf8')
 
 def dashboard(source,rows,badges):
 
